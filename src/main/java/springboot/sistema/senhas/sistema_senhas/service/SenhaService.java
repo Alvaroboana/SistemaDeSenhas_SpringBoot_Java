@@ -56,7 +56,7 @@ public class SenhaService {
                 var numero = contadoresPorTipo.get(tipoSenha).incrementAndGet();
 
                 // Essa é só a formatação da Senha Ela seguira esse modelo P-001, N-001, e assim por diante
-                var codigo = "%s-03d".formatted(tipoSenha.getPrefixo(), numero);
+                var codigo = "%s-%03d".formatted(tipoSenha.getPrefixo(), numero);
 
                 var novaSenha = new Senha(codigo, tipoSenha, ordem, StatusSenha.AGUARDANDO, null, LocalDateTime.now(), null);
 
